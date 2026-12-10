@@ -16,7 +16,7 @@ NAV="${CHROME:-$(command -v google-chrome || command -v chromium || command -v c
 [ -n "$NAV" ] || { echo "ERROR: no encuentro Chrome para crear el PDF"; exit 1; }
 
 mkdir -p build/pdf
-cp sitio/logo.jpg build/pdf/logo.jpgg
+cp sitio/logo.jpg build/pdf/logo.jpg
 sed -e "s#{{PALABRA_A}}#${PALABRA_A}#g" \
     -e "s#{{PALABRA_B}}#${PALABRA_B}#g" \
     -e "s#{{WEB}}#${WEB}#g" \
