@@ -8,7 +8,7 @@ Cambios de la demo (ver `preparar.sh`):
 - Los partidos de la demo se guardan en `/demo` de Firebase, separados de los de la versión final.
 - Nombre «Padel Pulse Demo» e identificador de app distinto, para poder tener las dos instaladas.
 
-Resultado de cada ejecución (pestaña **Actions → Compilar Demo**):
+Resultado de cada ejecución  (pestaña **Actions → Compilar Demo**):
 
 - **Releases**: `Padel-Pulse-Demo.zip` (APK + PDF de instrucciones) y el PDF suelto.
 - **Web**: el marcador, publicado con GitHub Pages (Settings → Pages → Source: GitHub Actions).
