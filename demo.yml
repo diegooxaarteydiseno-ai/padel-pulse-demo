@@ -1,0 +1,171 @@
+name: Compilar Demo
+
+# La demo se genera a partir de la versión final (repositorio marcador) sin modificarla.
+# Para actualizar la demo con lo último de la versión final: Actions > Compilar Demo > Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/demo.yml'
+      - 'preparar.sh'
+      - 'hacer_pdf.sh'
+      - 'instrucciones.html'
+      - 'demo.js'
+      - 'demo-fin.html'
+      - 'package.json'
+      - 'capacitor.config.json'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: demo
+  cancel-in-progress: false
+
+jobs:
+  # ---------- Web del marcador (también termina a los 5 días) ----------
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar la demo a partir de la versión final
+        run: bash preparar.sh
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+
+      - name: Publicar la web
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # ---------- APK + PDF + zip ----------
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar la demo a partir de la versión final
+        run: bash preparar.sh
+
+      - name: Crear el PDF de instrucciones
+        run: bash hacer_pdf.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Preparar carpeta www
+        run: |
+          mkdir www
+          cp sitio/inicio.html www/index.html
+          cp sitio/index.html www/marcador.html
+          cp sitio/mandoA.html sitio/mandoB.html www/
+          cp sitio/intro.js sitio/demo.js sitio/demo-fin.html sitio/logo.jpg sitio/intro.mp4 www/
+
+      - name: Instalar y crear proyecto Android
+        run: |
+          npm install
+          # Voz nativa: el WebView de Android no trae speechSynthesis
+          npm install --legacy-peer-deps @capacitor-community/text-to-speech@4.1.1
+          npx cap add android
+          npx cap sync android
+          echo "--- Plugins detectados ---"
+          npx cap ls android
+
+      - name: Dar permisos de cámara y micrófono a la app
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>\n    </queries>\n</manifest>#' "$MANIFEST"
+          cat "$MANIFEST"
+          grep -q "android.permission.CAMERA" "$MANIFEST"
+          grep -q "TTS_SERVICE" "$MANIFEST"
+
+      - name: Permitir audio sin toque previo en el WebView
+        run: |
+          F=$(find android/app/src/main/java -name MainActivity.java | head -n 1)
+          PKG=$(grep -m1 '^package' "$F")
+          cat > "$F" <<EOF
+          $PKG
+
+          import android.media.AudioManager;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onStart() {
+                  super.onStart();
+                  setVolumeControlStream(AudioManager.STREAM_MUSIC);
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                      getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);
+                  }
+              }
+          }
+          EOF
+          cat "$F"
+          grep -q "setMediaPlaybackRequiresUserGesture" "$F"
+
+      - name: Poner nombre Padel Pulse Demo a la app
+        run: |
+          STRINGS=android/app/src/main/res/values/strings.xml
+          sed -i -E 's#(<string name="(app_name|title_activity_main)">)[^<]*(</string>)#\1Padel Pulse Demo\3#' "$STRINGS"
+          cat "$STRINGS"
+          grep -q "Padel Pulse Demo" "$STRINGS"
+
+      - name: Poner logo.jpg como icono de la APK
+        run: |
+          pip install pillow || pip install --break-system-packages pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw
+          import os, shutil
+          base = 'android/app/src/main/res'
+          src = Image.open('sitio/logo.jpg').convert('RGB')
+          tamanos = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
+          for carpeta, s in tamanos.items():
+              ruta = f'{base}/mipmap-{carpeta}'
+              os.makedirs(ruta, exist_ok=True)
+              im = src.resize((s, s), Image.LANCZOS)
+              im.save(f'{ruta}/ic_launcher.png')
+              mascara = Image.new('L', (s * 4, s * 4), 0)
+              ImageDraw.Draw(mascara).ellipse((0, 0, s * 4 - 1, s * 4 - 1), fill=255)
+              mascara = mascara.resize((s, s), Image.LANCZOS)
+              redondo = im.convert('RGBA')
+              redondo.putalpha(mascara)
+              redondo.save(f'{ruta}/ic_launcher_round.png')
+          shutil.rmtree(f'{base}/mipmap-anydpi-v26', ignore_errors=True)
+          PY
+
+      - name: Compilar APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Crear el zip de la demo (APK + PDF)
+        run: |
+          mkdir paquete
+          cp android/app/build/outputs/apk/debug/app-debug.apk "paquete/Padel Pulse Demo.apk"
+          cp "build/Instrucciones Padel Pulse Demo.pdf" paquete/
+          (cd paquete && zip -r ../Padel-Pulse-Demo.zip .)
+          ls -l Padel-Pulse-Demo.zip
+          unzip -l Padel-Pulse-Demo.zip
+
+      - name: Publicar el zip
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: demo-${{ github.run_number }}
+          name: Padel Pulse Demo ${{ github.run_number }}
+          files: |
+            Padel-Pulse-Demo.zip
+            build/Instrucciones Padel Pulse Demo.pdf
