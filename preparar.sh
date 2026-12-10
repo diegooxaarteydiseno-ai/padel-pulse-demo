@@ -65,4 +65,3 @@ print(f'Demo preparada. Palabras de voz: pareja A «{a}», pareja B «{b}»')
 PY
 
 ls -l "$DESTINO"
-.
