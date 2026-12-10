@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Padel Pulse Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #000; color: #fff; font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", Arial, sans-serif; text-align: center; }
+  .p { position: fixed; inset: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2vh; padding: 3vh 6vw; overflow: auto;
+    background: radial-gradient(120% 90% at 50% 0%, #0c2a63 0%, rgba(12,42,99,0) 60%), linear-gradient(180deg, #071a3d 0%, #020817 70%);
+    border: 4px solid #8dff00; border-radius: 22px;
+    box-shadow: 0 0 8px #8dff00, 0 0 26px rgba(141,255,0,.5), inset 0 0 28px rgba(141,255,0,.18); }
+  img { width: min(24vh, 40vw); height: min(24vh, 40vw); border-radius: 50%; object-fit: cover; border: 4px solid #8dff00; box-shadow: 0 0 14px rgba(141,255,0,.7); }
+  h1 { margin: 0; font-size: min(7vh, 11vw); line-height: 1; font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .01em; }
+  h1 span { color: #8dff00; text-shadow: 0 0 18px rgba(141,255,0,.65); }
+  p { margin: 0; max-width: 34em; font-size: min(3.6vh, 5.4vw); line-height: 1.25; color: #cfd9ee; font-weight: 600; }
+  a.b { display: inline-block; margin-top: 1vh; padding: 1.6vh 4vw; border-radius: 14px; background: #8dff00; color: #000; text-decoration: none;
+    font-weight: 800; font-size: min(4.6vh, 7vw); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 0 18px rgba(141,255,0,.6); }
+  .n { font-size: min(4vh, 6vw); font-weight: 800; letter-spacing: .08em; color: #8dff00; }
+</style>
+</head>
+<body>
+<div class="p">
+  <img src="logo.jpg" alt="Padel Pulse" onerror="this.style.display='none'">
+  <h1>Tu prueba de <span>5 días</span> ha terminado</h1>
+  <p>Gracias por probar Padel Pulse. Si te ha gustado y quieres la versión completa, escríbeme por WhatsApp.</p>
+  <a class="b" href="https://wa.me/34623014318?text=Hola%20Diego%2C%20he%20probado%20la%20demo%20de%20Padel%20Pulse%20y%20quiero%20la%20versi%C3%B3n%20completa.">Escribir por WhatsApp</a>
+  <div class="n">+34 623 014 318</div>
+</div>
+</body>
+</html>

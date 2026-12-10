@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Padel Pulse Demo - Guía rápida</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif; color: #0b1630; font-size: 10.6pt; line-height: 1.42; }
+  :root { --lima: #8dff00; --lima-osc: #4f9a00; --azul: #071a3d; --azul2: #020817; --gris: #5b6a88; }
+
+  .hoja { width: 210mm; height: 297mm; padding: 0 0 12mm; position: relative; page-break-after: always; overflow: hidden; }
+  .hoja:last-child { page-break-after: auto; }
+
+  header { background: linear-gradient(180deg, #0c2a63 0%, var(--azul) 45%, var(--azul2) 100%); color: #fff; padding: 11mm 16mm 9mm; display: flex; align-items: center; gap: 9mm; border-bottom: 2.5mm solid var(--lima); }
+  header img { width: 30mm; height: 30mm; border-radius: 50%; border: 1.2mm solid var(--lima); object-fit: cover; }
+  header h1 { margin: 0; font-size: 27pt; line-height: 1; font-style: italic; text-transform: uppercase; letter-spacing: .01em; }
+  header h1 span { color: var(--lima); }
+  header .lema { margin-top: 2.5mm; font-size: 11.5pt; letter-spacing: .16em; text-transform: uppercase; color: #b7c6e4; }
+  header .etiqueta { display: inline-block; margin-top: 3.5mm; padding: 1mm 4mm; border-radius: 99px; background: var(--lima); color: #000; font-weight: 800; font-size: 9.5pt; letter-spacing: .08em; text-transform: uppercase; }
+
+  header.compacto { padding: 6mm 16mm 5mm; gap: 6mm; border-bottom-width: 2mm; }
+  header.compacto img { width: 20mm; height: 20mm; border-width: .9mm; }
+  header.compacto h1 { font-size: 22pt; }
+  header.compacto .lema { margin-top: 1.5mm; font-size: 10pt; }
+
+  main { padding: 8mm 16mm 0; }
+  h2 { margin: 6mm 0 2.5mm; font-size: 14pt; color: var(--azul); text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: center; gap: 3mm; }
+  h2::before { content: ""; width: 3mm; height: 6mm; background: var(--lima); border-radius: 1mm; box-shadow: 0 0 0 .4mm var(--azul); }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 2.5mm; }
+
+  .tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 3mm; }
+  .tarjeta { border: .35mm solid #cfd8ea; border-left: 1.6mm solid var(--lima-osc); border-radius: 2.5mm; padding: 3.5mm 4.5mm; background: #f6f9ff; break-inside: avoid; }
+  .tarjeta b { display: block; color: var(--azul); font-size: 11.5pt; margin-bottom: 1.2mm; }
+  .tarjeta p { margin: 0; font-size: 10pt; }
+  ul { margin: 1mm 0 0; padding-left: 5mm; }
+  li { margin: 0 0 1mm; }
+
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 3mm 0; }
+  .tres div { background: var(--azul); color: #fff; border-radius: 2.5mm; padding: 3.2mm 3.5mm; font-size: 9.6pt; border-bottom: 1.2mm solid var(--lima); }
+  .tres b { display: block; color: var(--lima); font-size: 10.5pt; margin-bottom: 1mm; text-transform: uppercase; letter-spacing: .04em; }
+
+  ol.pasos { list-style: none; counter-reset: p; padding: 0; margin: 2mm 0 0; }
+  ol.pasos li { counter-increment: p; position: relative; padding: 0 0 0 11mm; margin: 0 0 3.2mm; min-height: 8mm; }
+  ol.pasos li::before { content: counter(p); position: absolute; left: 0; top: -.4mm; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--lima); color: #000; font-weight: 800; text-align: center; line-height: 7.5mm; box-shadow: 0 0 0 .5mm var(--azul); }
+
+  .web { margin: 3mm 0 3mm; padding: 4mm 5mm; background: var(--azul); color: #fff; border-radius: 2.5mm; border: .8mm solid var(--lima); text-align: center; }
+  .web small { display: block; color: #b7c6e4; letter-spacing: .12em; text-transform: uppercase; font-size: 8.6pt; margin-bottom: 1mm; }
+  .web .dir { font-size: 13.2pt; font-weight: 700; color: var(--lima); word-break: break-all; }
+
+  .aviso { margin-top: 5mm; padding: 4mm 5mm; border-radius: 2.5mm; background: #fff8dc; border: .4mm solid #e4c64b; break-inside: avoid; }
+  .aviso b { color: #6b5200; }
+
+  footer { position: absolute; left: 0; right: 0; bottom: 0; padding: 4.5mm 16mm; background: var(--azul2); color: #fff; display: flex; justify-content: space-between; align-items: center; border-top: 1.5mm solid var(--lima); font-size: 10pt; }
+  footer b { color: var(--lima); font-size: 12pt; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+
+<!-- ===== Página 1 ===== -->
+<section class="hoja">
+  <header>
+    <img src="logo.jpg" alt="Padel Pulse">
+    <div>
+      <h1>Padel <span>Pulse</span> Demo</h1>
+      <div class="lema">El marcador que juega contigo</div>
+      <span class="etiqueta">Guía rápida · Prueba de 5 días</span>
+    </div>
+  </header>
+
+  <main>
+    <h2>¿Qué es Padel Pulse?</h2>
+    <p>Un marcador de pádel que funciona con tus propios móviles. Sumas el punto sin dejar de jugar y todos ven el resultado en una pantalla grande.
+       <b>No hace falta comprar ningún producto ni aparato.</b> También puedes usarlo solo con los dos móviles, sin marcador central.</p>
+
+    <h2>Cómo se compone</h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <b>Marcador central</b>
+        <p>Es la pantalla grande donde todos ven puntos, juegos y sets. Puede ser una tablet o una tele Android, o cualquier tele, monitor u ordenador con navegador (ver «Marcador en la pantalla grande»).</p>
+      </div>
+      <div class="tarjeta">
+        <b>Los dos mandos</b>
+        <p>Son dos móviles Android con la APK, uno por pareja (Mando A y Mando B). Cada mando suma el punto de la pareja a la que pertenece.</p>
+      </div>
+    </div>
+
+    <h2>Tres formas de sumar un punto</h2>
+    <div class="tres">
+      <div><b>Con la pala</b>Acerca la pala a la cámara del móvil. El sensor detecta el movimiento y suma el punto automáticamente.</div>
+      <div><b>Con la voz</b>Di en voz alta «{{PALABRA_A}}» (pareja A) o «{{PALABRA_B}}» (pareja B). El móvil lo escucha y suma.</div>
+      <div><b>Con el dedo</b>Toca el botón + de la pantalla del mando. El botón − corrige un error.</div>
+    </div>
+
+    <h2>Avisos automáticos</h2>
+    <p>La app avisa de los momentos importantes del partido, para que nadie tenga que acordarse:</p>
+    <ul>
+      <li><b>Ventaja</b> cuando se llega a ventaja en un juego.</li>
+      <li><b>Tie-break</b> cuando el set llega a 6-6.</li>
+      <li><b>Cambio de cancha</b> cuando toca cambiar de lado.</li>
+    </ul>
+
+    <div class="aviso">
+      <b>Prueba de 5 días.</b> Esta es una versión de demostración. El tiempo empieza a contar la primera vez que abres la app (o la web) en cada dispositivo.
+      Pasados 5 días aparece un aviso y deja de funcionar, tanto la app como la web.
+    </div>
+  </main>
+
+  <footer><span>Padel Pulse Demo · Guía rápida</span><span>1 / 2</span></footer>
+</section>
+
+<!-- ===== Página 2 ===== -->
+<section class="hoja">
+  <header class="compacto">
+    <img src="logo.jpg" alt="Padel Pulse">
+    <div>
+      <h1>Puesta en <span>marcha</span></h1>
+      <div class="lema">Paso a paso</div>
+    </div>
+  </header>
+
+  <main>
+    <h2>Instalar y empezar</h2>
+    <ol class="pasos">
+      <li><b>Instala la APK en los dos móviles.</b> Descomprime el zip y abre el archivo «Padel Pulse Demo.apk». Si Android lo pide, permite instalar apps de esta fuente. Como no viene de Google Play, puede salir un aviso de seguridad: elige «Instalar de todos modos».</li>
+      <li><b>Abre la app y elige el mando.</b> Un móvil será el <b>Mando A</b> y el otro el <b>Mando B</b>. Acepta los permisos de cámara y micrófono.</li>
+      <li><b>Empieza el partido.</b> En uno de los mandos elige la pista (del 1 al 5), escribe los nombres de los jugadores y quién saca.</li>
+      <li><b>Abre el marcador</b> en la pantalla grande (te lo explico abajo). Muestra la pista que se haya elegido en los mandos.</li>
+    </ol>
+
+    <h2>Marcador en la pantalla grande</h2>
+    <p>El marcador se puede abrir de dos maneras, y las dos terminan a los 5 días:</p>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <b>A) Con la APK</b>
+        <p>En una tablet o tele Android, instala la misma APK y pulsa «Marcador».</p>
+      </div>
+      <div class="tarjeta">
+        <b>B) Desde un sitio web</b>
+        <p>No necesitas instalar nada: abre la dirección en el navegador de cualquier tele, monitor, ordenador o tablet.</p>
+      </div>
+    </div>
+
+    <div class="web"><small>Dirección web del marcador</small><span class="dir">{{WEB}}</span></div>
+
+    <p><b>Cómo poner la dirección:</b></p>
+    <ul>
+      <li><b>Tele Android / Google TV:</b> abre el navegador (por ejemplo Chrome), escribe la dirección y guárdala en favoritos. Si la tele no trae navegador, instálalo desde su tienda de apps o usa la opción A.</li>
+      <li><b>Smart TV (Samsung, LG...):</b> abre el navegador de la tele, escribe la dirección y añádela a favoritos.</li>
+      <li><b>Monitor:</b> conéctalo a un ordenador, un mini-PC o un dispositivo tipo Chromecast, abre la dirección en el navegador y ponla a pantalla completa.</li>
+      <li><b>Tablet o móvil Android:</b> abre la dirección en Chrome y, en el menú ⋮, elige «Añadir a pantalla de inicio» para tenerla como un icono.</li>
+    </ul>
+
+    <div class="aviso">
+      <b>Consejos.</b> Pon el marcador en horizontal. Los mandos y el marcador necesitan conexión a internet para sincronizarse entre sí.
+      Si juegas solo con los móviles, no necesitas el marcador central.
+    </div>
+  </main>
+
+  <footer><span>¿Te gusta? Escríbeme por WhatsApp para la versión completa</span><b>+34 623 014 318</b></footer>
+</section>
+
+</body>
+</html>
